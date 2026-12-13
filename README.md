@@ -42,7 +42,7 @@ This is my submission for the Kane CLI assignment. There is one document per que
 
 | What | Why | Next step |
 |---|---|---|
-| An agent hitting the done-gate on its own, on video, and the same in Cursor | I dropped recordings 3 and 4 and proved the loop by hand with the real Kane CLI instead | Record it if there is time before the call: [recordings/SCRIPT-3-and-4.md](recordings/SCRIPT-3-and-4.md) |
+| An agent hitting the done-gate on its own, on video, and the same in Cursor | I dropped recordings 3 and 4 and proved the loop by hand with the real Kane CLI instead | Record it if there is time before the call; the steps are in [recordings/RUNBOOK.md](recordings/RUNBOOK.md) |
 | The onboarding emails and anything taught in the dashboard | They arrive after sign-up | Log what arrives in the first 7 days into Q1 section 5 |
 | Windows and Homebrew | I don't have a Windows machine, and Homebrew would have dirtied the Mac before the recording | Walk each with the same stopwatch |
 | Re-reading the Reddit threads in a browser | Reddit blocks automated readers, so the quotes came through a data API on 12 December | Open each link before the call. Sources and their status: [evidence/audience/sources.md](evidence/audience/sources.md) |

@@ -1,7 +1,5 @@
 # Recording runbook
 
-*Recordings 1 and 2 were made (see [NOTES.md](NOTES.md)). Recordings 3 and 4 were not; the done-gate loop was run by hand instead ([evidence/dry-run-gate](../evidence/dry-run-gate/README.md)). This file is kept as the plan.*
-
 How the four recordings are made, about 35 minutes in total. The steps are written so that anyone can repeat them. The Mac was checked on 13 December 2026: no `kane-cli` on the PATH, no global npm package, no Homebrew formula, no `~/.testmuai`, no Kane skill folder. So recording 1 is a true first run.
 
 **Setup**
