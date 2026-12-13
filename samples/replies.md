@@ -1,9 +1,5 @@
 # Two replies to real threads
 
-*Drafts, posted as myself. Not posted. Written to match how I reply on Reddit.*
-
-*Status: the numbers come from one run of the hook with the real checker, in which I played the agent myself (`evidence/dry-run-gate/`), and from my recordings. Both threads were read through a data API on 12 December; open each before replying, because a reply that repeats an existing answer should not be posted. Neither reply carries a link unless someone asks.*
-
 ---
 
 ## Reply 1

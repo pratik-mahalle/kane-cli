@@ -1,9 +1,5 @@
 # Reddit post for r/ClaudeCode
 
-*Draft, posted as myself. Not posted. Written to match how I post on Reddit.*
-
-*Status: the hook, its rules and the numbers are measured. The planted-bug paragraph is the loop I ran once with the real Kane CLI, playing the agent myself, and it says so; before posting, run it with Claude Code driving and rewrite if it differs. Read the subreddit's current rules on tool posts before posting; I could not open them.*
-
 **Title:** made a stop hook that won't let claude code say "done" on a UI change until a browser clicks through it
 
 **Body:**

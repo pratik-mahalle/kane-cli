@@ -1,9 +1,5 @@
 # X thread (6 posts)
 
-*Draft, posted as myself. Not posted. Written to match how I post on X.*
-
-*Status: install numbers, recorded times and the exit-code trap are measured. Post 4 is the hook loop as I ran it once with the real Kane CLI, playing the agent myself (`evidence/dry-run-gate/`); before posting, run it with Claude Code driving and rewrite if it differs. Post 1 needs a short clip cut from that run.*
-
 **1/**
 my coding agent kept telling me UI changes were done. then i'd click the button and nothing happened
 

@@ -1,11 +1,5 @@
 # I Stopped Letting Claude Code Say "Done" Until a Real Browser Agreed
 
-*Draft for dev.to / Medium, posted as myself. Not posted. Written to match my earlier posts on those sites.*
-
-*Status: every number here is from my own runs: the clean-container installs (`evidence/clean-room/`), two screen recordings on my Mac (`recordings/NOTES.md`), and one run of the hook with the real Kane CLI in which I played the agent myself (`evidence/dry-run-gate/`). Before posting, run the same loop with Claude Code driving, and rewrite the "lock" section if it goes differently.*
-
----
-
 Most of the UI bugs I shipped this year came from a coding agent that edited the right file, ran the build, read its own diff and told me the change was done, and I only found out it wasn't when I clicked the button myself. Someone on r/ClaudeAI put it better than I could: "I end up being the QA for my own agent."
 
 So I wanted to know how long it takes to get a tool that actually clicks the button onto a fresh laptop, and whether I can make the agent unable to skip it.
