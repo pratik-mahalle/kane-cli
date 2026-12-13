@@ -1,0 +1,4 @@
+# Kane CLI's own working files: they hold account IDs and share links
+.testmuai/
+demo/done-gate/.kane/
+.DS_Store

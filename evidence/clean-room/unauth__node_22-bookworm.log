@@ -1,0 +1,94 @@
+ENV Linux aarch64 node=v22.24.0 npm=10.9.9
+$ kane-cli whoami
+ Identity
+╭──────────────────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│  ⚠ Not logged in                                                             │
+│                                                                              │
+│  Profile       default                                                       │
+│  Environment   prod                                                          │
+│  Method        none                                                          │
+│  Token         missing                                                       │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+T whoami 0.4 exit=1
+$ kane-cli run Go to https://example.com and assert the page title contains 'Example'
+{"type":"stream_start","cli_version":"0.10.17","surface":"run","pid":234,"v":1,"ts":"2026-12-13T04:32:52.970Z"}
+{"type":"recording_state","enabled":true,"session_id":"f0d14de3-14a0-42f9-b467-50fa0d480661","persist":false,"v":1,"ts":"2026-12-13T04:32:52.973Z"}
+Not authenticated. Run: kane-cli login --oauth, or kane-cli login --username <user> --access-key <key>
+T run-plain 0.3 exit=1
+$ kane-cli run Go to https://example.com and assert the page title contains 'Example' --agent --headless --timeout 60
+{"type":"stream_start","cli_version":"0.10.17","surface":"run","pid":258,"v":1,"ts":"2026-12-13T04:32:53.244Z"}
+{"type":"recording_state","enabled":true,"session_id":"7193a114-ee7b-40f1-950e-f70408ed3a9d","persist":false,"v":1,"ts":"2026-12-13T04:32:53.250Z"}
+Not authenticated. Run: kane-cli login --oauth, or kane-cli login --username <user> --access-key <key>
+T run-agent 0.2 exit=1
+$ kane-cli
+Error: kane-cli requires an interactive terminal (TTY) when run without arguments.
+Usage: kane-cli "objective" for non-interactive mode.
+T noargs 0.2 exit=1
+$ kane-cli balance
+Not authenticated [prod]. Run "kane-cli login" first.
+T balance 0.2 exit=2
+$ sh -c kane-cli --help | head -60
+Usage: kane-cli [options] [command]
+
+Kane-CLI — the validation layer for AI coding agents. Natural-language web and
+mobile-app automation, plus requirements-to-coverage assurance, called from
+your CLI or IDE.
+
+Options:
+  -V, --version                       output the version number
+  -h, --help                          display help for command
+
+Commands:
+  apps [options] <action>             List this account's uploaded app builds
+                                      for a device class
+  balance [options]                   Check credit balance
+  bugs                                The bugs your tests hit: list, show and
+                                      mark them for the next investigation
+  changelog [options]                 Show recent release notes
+  config [options] <action> [value]   Show or change settings (show,
+                                      set-target, set-device-name,
+                                      set-os-version, set-app,
+                                      set-auto-grant-permissions,
+                                      set-auto-accept-alerts,
+                                      set-device-stream, set-tunnel,
+                                      set-tunnel-name, set-private-device,
+                                      set-device-udid, set-mode,
+                                      set-assertion-mode, set-network-ws,
+                                      set-network-sse, set-bug-detection,
+                                      set-assertion-failure-mode,
+                                      set-final-validation, set-url, reset-url,
+                                      set-window, chrome-profile, project,
+                                      folder, reset)
+  context                             Add your documents as sources, find the
+                                      use-cases in them, and list what's there
+  cover [options]                     Coverage: how much of your use-cases your
+                                      tests have proven
+  design                              Design tests: turn an approved use-case
+                                      into acceptance criteria, scenarios, and
+                                      one test for each scenario
+  devices [options] <action>          List the emulators or simulators on this
+                                      machine, or with --remote what the cloud
+                                      can provide
+  evidence                            Evidence pack operations
+  explore [options]                   Explore an app into a map of its screens
+                                      and flows
+  feedback [options]                  Send thumbs-up/down feedback for a
+                                      completed test run
+  folders [options] <action> [name]   List or create Test Manager folders
+  generate [options] [objective]      Generate Test Manager test cases from a
+                                      prompt
+  help [command]                      display help for command
+  install <target> [version]          Install kane-cli agent skill into Claude
+                                      Code / Codex CLI / Gemini CLI (version
+                                      defaults to latest compatible)
+  login [options]                     Authenticate (interactive; --oauth opens
+                                      the browser, or --username/--access-key
+                                      for basic auth)
+  logout                              Revoke tokens and delete the stored
+                                      profile credentials
+  maintain                            Keep your tests true to your sources as
+                                      they change
+T help 0.2 exit=0
+CONTAINER_EXIT 0

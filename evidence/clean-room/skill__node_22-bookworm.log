@@ -1,0 +1,33 @@
+ENV Linux aarch64 node=v22.24.0 npm=10.9.9
+$ npx -y @testmuai/kane-cli-skill
+Installing kane-cli skill v0.1.8...
+
+  ✓ Claude Code  →  /root/.claude/skills/kane-cli
+  ✓ Codex CLI  →  /root/.agents/skills/kane-cli
+  ✓ Gemini CLI  →  /root/.gemini/skills/kane-cli
+
+Installed v0.1.8 to 3/3 agents.
+
+Usage:
+  Claude Code  →  /kane-cli  or ask any browser task
+  Codex CLI    →  $kane-cli  or ask any browser task
+  Gemini CLI   →  /skills list  or ask any browser task
+
+Try it: open your agent in a project and say
+  "check that the home page loads on my app"
+Your agent will check that kane-cli is ready, run it, and show you the result.
+Preferences live in ~/.testmuai/kaneai/agent-config/
+npm notice
+npm notice New major version of npm available! 10.9.9 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+T skill 1.0 exit=0
+SKILLFILE /root/.claude/skills/kane-cli/SKILL.md
+SKILLFILE /root/.agents/skills/kane-cli/SKILL.md
+SKILLFILE /root/.gemini/skills/kane-cli/SKILL.md
+total 12
+drwxr-xr-x 2 root root 4096 Dec 13 04:31 .
+drwxr-xr-x 3 root root 4096 Dec 13 04:31 ..
+-rw-r--r-- 1 root root   19 Dec 13 04:31 config.json
+CONTAINER_EXIT 0

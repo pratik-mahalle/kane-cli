@@ -1,0 +1,53 @@
+ENV Linux aarch64 node=v22.24.0 npm=10.9.9
+$ pnpm add -g @testmuai/kane-cli
+.../global/v11/b8-18f0b692e77ba2c1-0     | Progress: resolved 0, reused 0, downloaded 1, added 0
+.../global/v11/b8-18f0b692e77ba2c1-0     | Progress: resolved 0, reused 0, downloaded 54, added 0
+.../global/v11/b8-18f0b692e77ba2c1-0     | Progress: resolved 0, reused 0, downloaded 81, added 0
+Packages are hard linked from the content-addressable store to the virtual store.
+  Content-addressable store is at: /root/.pnpm/store/v11
+  Virtual store is at:             root/.pnpm/store/v11/links
+.../global/v11/b8-18f0b692e77ba2c1-0     | Progress: resolved 92, reused 0, downloaded 88, added 85
+Downloading @testmuai/kane-cli-assurance-linux-arm64@0.10.16: 40.09 MB/40.09 MB, done
+Downloading pdfjs-dist@6.1.200: 9.17 MB/9.17 MB, done
+Downloading @img/sharp-libvips-linux-arm64@1.2.4: 7.76 MB/7.76 MB, done
+Downloading @napi-rs/canvas-linux-arm64-gnu@1.2.1: 13.76 MB/13.76 MB, done
+Downloading @testmuai/kane-cli-node-linux-arm64@24.22.2: 48.68 MB/48.68 MB, done
+Downloading @testmuai/kane-cli-linux-arm64@0.10.16: 130.99 MB/130.99 MB, done
+.../global/v11/b8-18f0b692e77ba2c1-0     | Progress: resolved 92, reused 0, downloaded 94, added 92, done
+Packages: +92 (100% downloaded)
+↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓
+
+dependencies:
++ @testmuai/kane-cli 0.10.16
+
+Packages awaiting approval:
+  @testmuai/kane-cli-assurance-linux-arm64  build
+  @testmuai/kane-cli-linux-arm64  build
+  @testmuai/kane-cli-node-linux-arm64  build
+  sharp  build
+
+Run "pnpm approve" to review the packages awaiting approval.
+Done in 1m 1.7s using pnpm v12.29.0
+T install 61.7 exit=0
+$ kane-cli --version
+0.10.16
+T version 0.3 exit=0
+$ kane-cli whoami
+ Identity
+╭──────────────────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│  ⚠ Not logged in                                                             │
+│                                                                              │
+│  Profile       default                                                       │
+│  Environment   prod                                                          │
+│  Method        none                                                          │
+│  Token         missing                                                       │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+T whoami 0.4 exit=1
+$ kane-cli run Go to https://example.com and assert the page title contains 'Example' --agent --headless --timeout 60
+{"type":"stream_start","cli_version":"0.10.16","surface":"run","pid":345,"v":1,"ts":"2026-12-13T04:44:16.025Z"}
+{"type":"recording_state","enabled":true,"session_id":"b3f4c32a-9835-4f16-b2de-9eab770b729c","persist":false,"v":1,"ts":"2026-12-13T04:44:16.029Z"}
+Not authenticated. Run: kane-cli login --oauth, or kane-cli login --username <user> --access-key <key>
+T run-agent 0.4 exit=1
+CONTAINER_EXIT 0

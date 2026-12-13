@@ -1,0 +1,55 @@
+ENV Linux aarch64 node=v22.24.0 npm=10.9.9
+$ npx -y @testmuai/kane-setup --ref cleanroom --skip-login
+
+> Installing @testmuai/kane-cli globally
+
+added 92 packages in 1m
+
+> Installing the Kane skill
+Installing kane-cli skill v0.1.8...
+
+  ✓ Claude Code  →  /root/.claude/skills/kane-cli
+  ✓ Codex CLI  →  /root/.agents/skills/kane-cli
+  ✓ Gemini CLI  →  /root/.gemini/skills/kane-cli
+
+Installed v0.1.8 to 3/3 agents.
+
+Usage:
+  Claude Code  →  /kane-cli  or ask any browser task
+  Codex CLI    →  $kane-cli  or ask any browser task
+  Gemini CLI   →  /skills list  or ask any browser task
+
+Try it: open your agent in a project and say
+  "check that the home page loads on my app"
+Your agent will check that kane-cli is ready, run it, and show you the result.
+Preferences live in ~/.testmuai/kaneai/agent-config/
+
+> Done. Run "kane-cli login" when you are ready.
+npm notice
+npm notice New major version of npm available! 10.9.9 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+T install 70.9 exit=0
+$ kane-cli --version
+0.10.17
+T version 0.3 exit=0
+ls: cannot access '/root/.codex/skills': No such file or directory
+/root/.agents/skills:
+total 12
+drwxr-xr-x 3 root root 4096 Dec 13 04:31 .
+drwxr-xr-x 3 root root 4096 Dec 13 04:31 ..
+drwxr-xr-x 4 root root 4096 Dec 13 04:31 kane-cli
+
+/root/.claude/skills:
+total 12
+drwxr-xr-x 3 root root 4096 Dec 13 04:31 .
+drwxr-xr-x 3 root root 4096 Dec 13 04:31 ..
+drwxr-xr-x 4 root root 4096 Dec 13 04:31 kane-cli
+
+/root/.gemini/skills:
+total 12
+drwxr-xr-x 3 root root 4096 Dec 13 04:31 .
+drwxr-xr-x 3 root root 4096 Dec 13 04:31 ..
+drwxr-xr-x 4 root root 4096 Dec 13 04:31 kane-cli
+CONTAINER_EXIT 0

@@ -1,0 +1,67 @@
+{
+  "type": "run_end",
+  "status": "failed",
+  "summary": "The Create account action did not complete the expected account-creation response after a valid email was entered.\nCheck the Create account button’s submit handling and ensure a successful submission replaces or updates the form with “Welcome, a@b.test”.\nevidence: objective_contradiction: The button was clicked and waited on, but no Welcome message rendered.",
+  "one_liner": "Creating an account with a@b.test leaves the beta form on screen instead of showing the requested welcome message.",
+  "final_state": {},
+  "reason": "The button was clicked and waited on, but no Welcome message rendered.",
+  "duration": 84.9,
+  "bifurcated": false,
+  "total_runs": 1,
+  "context": {
+    "memory": {},
+    "variables": {},
+    "pointer": "(failed) Creating an account with a@b.test leaves the beta form on screen instead of showing the requested welcome message."
+  },
+  "credits_consumed": 16.693765,
+  "result_code": 740,
+  "reason_code": "assertion_error.confirmed_product_bug",
+  "natural_reason_code": "assertion_error.step_not_achievable",
+  "per_flow_metadata": [
+    {
+      "result_code": "740",
+      "reason_code": "assertion_error.confirmed_product_bug",
+      "error_message": "The button was clicked and waited on, but no Welcome message rendered.",
+      "summary": "The Create account action did not complete the expected account-creation response after a valid email was entered.\nCheck the Create account button’s submit handling and ensure a successful submission replaces or updates the form with “Welcome, a@b.test”.\nevidence: objective_contradiction: The button was clicked and waited on, but no Welcome message rendered.",
+      "one_liner": "Creating an account with a@b.test leaves the beta form on screen instead of showing the requested welcome message.",
+      "credits_consumed": 16.693765
+    }
+  ],
+  "run_id": "run-0",
+  "verdict": {
+    "confirmed": true,
+    "status": "failed",
+    "family": "application_issue",
+    "category": "functional_defect",
+    "category_proposal": "",
+    "severity": "major",
+    "root_cause": "The Create account action did not complete the expected account-creation response after a valid email was entered.",
+    "agent_fault_assessment": "The agent followed the requested sequence: it entered the specified email into the Email field, clicked the visible Create account button, and waited for the requested result. The screenshots show the intended field and button were used, so the agent did not cause the outcome.",
+    "bug_title": "Create account does not show welcome message",
+    "signals": [
+      {
+        "excerpt": "The button was clicked and waited on, but no Welcome message rendered.",
+        "kind": "objective_contradiction",
+        "step": "step 0-4"
+      }
+    ],
+    "confidence": 0.94,
+    "suggestion": "Check the Create account button’s submit handling and ensure a successful submission replaces or updates the form with “Welcome, a@b.test”.",
+    "one_liner": "Creating an account with a@b.test leaves the beta form on screen instead of showing the requested welcome message.",
+    "relevant_steps": [
+      2,
+      3,
+      4
+    ],
+    "culprit_step": "0-5",
+    "credits_consumed": 3.7516,
+    "known_bug_id": "",
+    "category_name": "",
+    "mode": "terminal"
+  },
+  "coverage": {
+    "status": "skipped"
+  },
+  "v": 1,
+  "ts": "2026-12-13T19:39:51.827Z"
+}

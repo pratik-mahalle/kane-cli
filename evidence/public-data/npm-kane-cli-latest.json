@@ -1,0 +1,25 @@
+{
+  "version": "0.10.17",
+  "engines": null,
+  "optionalDependencies": {
+    "sharp": "^0.34.5",
+    "@testmuai/kane-cli-win-x64": "0.10.17",
+    "@testmuai/kane-cli-linux-x64": "0.10.17",
+    "@testmuai/kane-cli-darwin-x64": "0.10.17",
+    "@testmuai/kane-cli-linux-arm64": "0.10.17",
+    "@testmuai/kane-cli-darwin-arm64": "0.10.17",
+    "@testmuai/kane-cli-node-win-x64": "24.22.2",
+    "@testmuai/kane-cli-node-linux-x64": "24.22.2",
+    "@testmuai/kane-cli-node-darwin-x64": "24.22.2",
+    "@testmuai/kane-cli-node-linux-arm64": "24.22.2",
+    "@testmuai/kane-cli-assurance-win-x64": "0.10.17",
+    "@testmuai/kane-cli-node-darwin-arm64": "24.22.2",
+    "@testmuai/kane-cli-assurance-linux-x64": "0.10.17",
+    "@testmuai/kane-cli-assurance-darwin-x64": "0.10.17",
+    "@testmuai/kane-cli-assurance-linux-arm64": "0.10.17",
+    "@testmuai/kane-cli-assurance-darwin-arm64": "0.10.17"
+  },
+  "dist": {
+    "unpackedSize": 6384817
+  }
+}

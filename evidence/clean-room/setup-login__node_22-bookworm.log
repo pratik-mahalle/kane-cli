@@ -1,0 +1,28 @@
+ENV Linux aarch64 node=v22.24.0 npm=10.9.9
+$ pty timeout --foreground -k 5 200 npx -y @testmuai/kane-setup --ref cleanroom
+\|/-\|/-\|/-\|/-\|/-\|/-\
+> Installing @testmuai/kane-cli globally
+\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|/-\|
+added 92 packages in 24s
+|
+> Installing the Kane skill
+\|/-\|/-\|/-\|/-\|/-\|Installing kane-cli skill v0.1.8...
+  ✓ Claude Code  →  /root/.claude/skills/kane-cli
+  ✓ Codex CLI  →  /root/.agents/skills/kane-cli
+  ✓ Gemini CLI  →  /root/.gemini/skills/kane-cli
+Installed v0.1.8 to 3/3 agents.
+Usage:
+  Claude Code  →  /kane-cli  or ask any browser task
+  Codex CLI    →  $kane-cli  or ask any browser task
+  Gemini CLI   →  /skills list  or ask any browser task
+Try it: open your agent in a project and say
+  "check that the home page loads on my app"
+Your agent will check that kane-cli is ready, run it, and show you the result.
+Preferences live in ~/.testmuai/kaneai/agent-config/
+Optional, for Claude Code: watch runs live in your status bar.
+One line names the current step while kane-cli works. It keeps your current
+status line, shows only in the session that started the run, and turns off
+with one command. It edits ~/.claude/settings.json and keeps a backup.
+Turn it on? (recommended) [Y/n] 
+T setup-with-login 200.2 exit=0
+CONTAINER_EXIT 0

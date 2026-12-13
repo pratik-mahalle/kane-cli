@@ -1,0 +1,26 @@
+ENV Linux aarch64 node=v22.24.0 npm=10.9.9
+$ yarn global add @testmuai/kane-cli
+yarn global v1.22.22
+[1/4] Resolving packages...
+[2/4] Fetching packages...
+[3/4] Linking dependencies...
+warning Workspaces can only be enabled in private projects.
+warning Workspaces can only be enabled in private projects.
+[4/4] Building fresh packages...
+success Installed "@testmuai/kane-cli@0.10.17" with binaries:
+      - kane-cli
+Done in 297.01s.
+T install 297.2 exit=0
+$ kane-cli --version
+0.10.17
+T version 0.4 exit=0
+$ kane-cli
+Error: kane-cli requires an interactive terminal (TTY) when run without arguments.
+Usage: kane-cli "objective" for non-interactive mode.
+T noargs 0.2 exit=1
+$ kane-cli balance
+Not authenticated [prod]. Run "kane-cli login" first.
+T balance 0.2 exit=2
+/walk.sh: line 41: syntax error near unexpected token `;;'
+/walk.sh: line 41: `          t help sh -c 'kane-cli --help | head -60' ;;'
+CONTAINER_EXIT 2

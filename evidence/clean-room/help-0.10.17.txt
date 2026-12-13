@@ -1,0 +1,94 @@
+Usage: kane-cli [options] [command]
+
+Kane-CLI — the validation layer for AI coding agents. Natural-language web and
+mobile-app automation, plus requirements-to-coverage assurance, called from
+your CLI or IDE.
+
+Options:
+  -V, --version                       output the version number
+  -h, --help                          display help for command
+
+Commands:
+  apps [options] <action>             List this account's uploaded app builds
+                                      for a device class
+  balance [options]                   Check credit balance
+  bugs                                The bugs your tests hit: list, show and
+                                      mark them for the next investigation
+  changelog [options]                 Show recent release notes
+  config [options] <action> [value]   Show or change settings (show,
+                                      set-target, set-device-name,
+                                      set-os-version, set-app,
+                                      set-auto-grant-permissions,
+                                      set-auto-accept-alerts,
+                                      set-device-stream, set-tunnel,
+                                      set-tunnel-name, set-private-device,
+                                      set-device-udid, set-mode,
+                                      set-assertion-mode, set-network-ws,
+                                      set-network-sse, set-bug-detection,
+                                      set-assertion-failure-mode,
+                                      set-final-validation, set-url, reset-url,
+                                      set-window, chrome-profile, project,
+                                      folder, reset)
+  context                             Add your documents as sources, find the
+                                      use-cases in them, and list what's there
+  cover [options]                     Coverage: how much of your use-cases your
+                                      tests have proven
+  design                              Design tests: turn an approved use-case
+                                      into acceptance criteria, scenarios, and
+                                      one test for each scenario
+  devices [options] <action>          List the emulators or simulators on this
+                                      machine, or with --remote what the cloud
+                                      can provide
+  evidence                            Evidence pack operations
+  explore [options]                   Explore an app into a map of its screens
+                                      and flows
+  feedback [options]                  Send thumbs-up/down feedback for a
+                                      completed test run
+  folders [options] <action> [name]   List or create Test Manager folders
+  generate [options] [objective]      Generate Test Manager test cases from a
+                                      prompt
+  help [command]                      display help for command
+  install <target> [version]          Install kane-cli agent skill into Claude
+                                      Code / Codex CLI / Gemini CLI (version
+                                      defaults to latest compatible)
+  login [options]                     Authenticate (interactive; --oauth opens
+                                      the browser, or --username/--access-key
+                                      for basic auth)
+  logout                              Revoke tokens and delete the stored
+                                      profile credentials
+  maintain                            Keep your tests true to your sources as
+                                      they change
+  plugin                              Manage kane-cli plugins (install, list,
+                                      remove, doctor)
+  policy                              Evidence verdict policies: the metrics
+                                      they can use, the policies in Test
+                                      Manager, and creating one. Judge with a
+                                      stored policy via --policy-id on testmd
+                                      run, testrun run, evidence verdict and
+                                      evidence merge.
+  profiles [options] [action] [name]  Manage auth profiles (list | switch |
+                                      delete)
+  projects [options] <action> [name]  List or create Test Manager projects
+  run [options] [objective]           Run a browser or mobile objective (inline
+                                      natural-language string)
+  testmd                              Manage test.md files (run, list, status,
+                                      delete, export, sync)
+  testrun                             Run M authored *_test.md files as one
+                                      execution (one sealed evidence pack)
+  whoami [options]                    Show the authenticated identity, active
+                                      profile, and environment
+
+Examples:
+  $ kane-cli run "Search for a laptop"
+  $ kane-cli testmd run smoke_test.md
+  $ kane-cli run "Login as {{user}}" --variables '{"user":{"value":"alice"}}'
+  $ kane-cli run "Add to cart" --agent | jq .status
+
+Test files:
+  *_test.md are markdown tests with YAML frontmatter and '## ' step headings.
+  Run one with:  kane-cli testmd run path/to/foo_test.md
+  ('.md' paths are not accepted by 'kane-cli run'.)
+
+Docs  https://www.testmuai.com/support/docs/kane-cli-introduction
+Bugs  https://github.com/LambdaTest/kane-cli/issues
+

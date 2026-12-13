@@ -1,0 +1,54 @@
+Unable to find image 'node:22-bookworm' locally
+22-bookworm: Pulling from library/node
+1e6e7ca511b9: Pulling fs layer
+bdae095a5e19: Pulling fs layer
+525735b95866: Pulling fs layer
+425e0c338781: Pulling fs layer
+61803e51d379: Pulling fs layer
+fa4cb63d8536: Pulling fs layer
+d0755cdab91b: Pulling fs layer
+db1d5603818e: Pulling fs layer
+525735b95866: Download complete
+d0755cdab91b: Download complete
+425e0c338781: Download complete
+1e6e7ca511b9: Download complete
+1e6e7ca511b9: Pull complete
+bdae095a5e19: Download complete
+bdae095a5e19: Pull complete
+db1d5603818e: Download complete
+fa4cb63d8536: Download complete
+db1d5603818e: Pull complete
+61803e51d379: Download complete
+525735b95866: Pull complete
+61803e51d379: Pull complete
+fa4cb63d8536: Pull complete
+d0755cdab91b: Pull complete
+425e0c338781: Pull complete
+Digest: sha256:a9d1a8d55c021ed343f07bf360b214da01a663c00e1ea1ab925e64b296611a31
+Status: Image is up to date for node:22-bookworm
+ENV Linux x86_64 node=v22.24.0 npm=10.9.9
+$ pty timeout --foreground -k 3 20 kane-cli login --oauth
+kane-cli crashed: Uncaught exception: Error: spawn xdg-open ENOENT
+(re-run with KANE_DEV_MODE=1 for the full stack)
+T tty-login-oauth 2.1 exit=0
+$ pty timeout --foreground -k 3 15 kane-cli login
+Skill update available: not installed → 0.1.4 — run `kane-cli install skill`
+T tty-login 18.1 exit=0
+$ pty timeout --foreground -k 3 30 kane-cli run "Go to https://example.com and assert the page title contains 'Example'"
+Skill update available: not installed → 0.1.4 — run `kane-cli install skill`
+ Recording
+╭──────────────────────────────────────────────────────────────────────────────╮
+│  session       ephemeral                                                     │
+│  note          use /name <name> to persist this session                      │
+╰──────────────────────────────────────────────────────────────────────────────╯
+T tty-run 33.1 exit=0
+$ pty timeout --foreground -k 3 10 kane-cli
+T tty-bare 13.1 exit=0
+$ timeout 20 kane-cli login --oauth
+Skill update available: not installed → 0.1.4 — run `kane-cli install skill`
+
+
+kane-cli crashed: Uncaught exception: Error: spawn xdg-open ENOENT
+(re-run with KANE_DEV_MODE=1 for the full stack)
+T notty-login-oauth 1.1 exit=1
+CONTAINER_EXIT 0

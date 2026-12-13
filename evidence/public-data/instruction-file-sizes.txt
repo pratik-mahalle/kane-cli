@@ -1,0 +1,6 @@
+Sizes of the agent instruction files, counted 13 December 2026
+
+hosted AGENTS.md (https://www.testmuai.com/kane-cli-agent/AGENTS.md)	21390 bytes
+skill SKILL.md, whole file (LambdaTest/kane-cli@99effa6 skill-installer/skills/SKILL.md)	41479 bytes
+skill SKILL.md, frontmatter only (the part an agent always loads)	1071 bytes
+repo README.md	676 lines; "## Install" at line 131; "## First run" at line 175

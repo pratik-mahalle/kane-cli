@@ -1,0 +1,26 @@
+ENV Linux aarch64 node=v22.24.0 npm=10.9.9
+$ python3 -c 
+import os,pty,sys,time,select,re
+pid,fd=pty.fork()
+if pid==0: os.execvp("npx",["npx","-y","@testmuai/kane-setup","--ref","cleanroom"])
+buf=b"";answered=None;t0=time.time();last=t0
+while time.time()-t0<240:
+    r,_,_=select.select([fd],[],[],1)
+    if r:
+        try: d=os.read(fd,4096)
+        except OSError: break
+        if not d: break
+        buf+=d; last=time.time()
+        if answered is None and b"[Y/n]" in buf: os.write(fd,b"n\n"); answered=time.time()-t0
+    elif answered is not None and time.time()-last>25: break  # silent for 25 s after the answer: waiting on sign-in
+txt=re.sub(r"\x1b\[[0-9;?]*[a-zA-Z]|\r|[\\|/-]{4,}","",buf.decode("utf8","replace"))
+print("\n".join(l for l in txt.split("\n") if l.strip()).split("Turn it on?")[-1][-2500:])
+print("QUESTION_ASKED_AT_SECONDS", None if answered is None else round(answered,1))
+
+ (recommended) [Y/n] n
+Left off. To turn it on later: npx @testmuai/kane-cli-skill strip enable
+⠙
+> Logging in to Kane
+QUESTION_ASKED_AT_SECONDS 29.0
+T setup-answered 54.9 exit=0
+CONTAINER_EXIT 0

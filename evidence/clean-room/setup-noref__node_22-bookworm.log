@@ -1,0 +1,27 @@
+ENV Linux aarch64 node=v22.24.0 npm=10.9.9
+$ npx -y @testmuai/kane-setup
+kane-setup: missing --ref <id>
+
+Usage: npx @testmuai/kane-setup --ref <id> [options]
+
+Installs Kane CLI and the Kane skill, logs you in, and reports the
+install source.
+
+Options:
+  -r, --ref <id>      Unique identifier of where this install came from
+                      (letters, digits, . _ : -, max 128 chars). Required.
+      --skip-login    Install only; don't run "kane-cli login"
+  -h, --help          Show this help
+  -v, --version       Show version
+
+Environment:
+  DO_NOT_TRACK=1        Don't send install/login events
+  KANE_SETUP_NO_TRACK=1 Same as DO_NOT_TRACK=1
+
+npm notice
+npm notice New major version of npm available! 10.9.9 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+T setup 1.1 exit=2
+CONTAINER_EXIT 0

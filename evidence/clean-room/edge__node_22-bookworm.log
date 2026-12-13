@@ -1,0 +1,153 @@
+ENV Linux aarch64 node=v22.24.0 npm=10.9.9
+$ kane-cli Go to https://example.com and assert the page title contains 'Example'
+error: unknown command 'Go to https://example.com and assert the page title contains 'Example''
+
+Run an objective with: kane-cli run "<objective>"
+List all commands:     kane-cli --help
+T bare-objective 0.4 exit=2
+$ timeout 25 kane-cli login
+Provide --oauth, or --username and --access-key
+T login-noninteractive 0.3 exit=1
+$ timeout 25 kane-cli login --oauth
+
+kane-cli crashed: Uncaught exception: Error: spawn xdg-open ENOENT
+(re-run with KANE_DEV_MODE=1 for the full stack)
+T login-oauth 0.8 exit=1
+$ kane-cli login --username nobody --access-key not-a-real-key
+Skill update available: not installed → 0.1.4 — run `kane-cli install skill`
+
+Credentials not valid. Please use valid credentials.
+T login-badkey 1.4 exit=1
+$ timeout 10 kane-cli --tui
+Error: --tui mode requires an interactive terminal (TTY).
+T tui 0.3 exit=1
+$ timeout 30 kane-cli doctor
+error: mobile runs are supported on macOS (Apple Silicon) only — detected linux/arm64.
+T doctor 0.2 exit=2
+$ kane-cli install skill
+Skill update available: not installed → 0.1.4 — run `kane-cli install skill`
+
+{"type":"skill_install_result","status":"installed","version":"0.1.4","installed_targets":3}
+T install-skill 2.1 exit=0
+HELP_LINES 94 RUN_AT_LINE 72
+                                      they change
+  plugin                              Manage kane-cli plugins (install, list,
+                                      remove, doctor)
+  policy                              Evidence verdict policies: the metrics
+                                      they can use, the policies in Test
+                                      Manager, and creating one. Judge with a
+                                      stored policy via --policy-id on testmd
+                                      run, testrun run, evidence verdict and
+                                      evidence merge.
+  profiles [options] [action] [name]  Manage auth profiles (list | switch |
+                                      delete)
+  projects [options] <action> [name]  List or create Test Manager projects
+  run [options] [objective]           Run a browser or mobile objective (inline
+                                      natural-language string)
+  testmd                              Manage test.md files (run, list, status,
+                                      delete, export, sync)
+  testrun                             Run M authored *_test.md files as one
+                                      execution (one sealed evidence pack)
+  whoami [options]                    Show the authenticated identity, active
+                                      profile, and environment
+
+Examples:
+  $ kane-cli run "Search for a laptop"
+  $ kane-cli testmd run smoke_test.md
+  $ kane-cli run "Login as {{user}}" --variables '{"user":{"value":"alice"}}'
+  $ kane-cli run "Add to cart" --agent | jq .status
+
+Test files:
+  *_test.md are markdown tests with YAML frontmatter and '## ' step headings.
+  Run one with:  kane-cli testmd run path/to/foo_test.md
+  ('.md' paths are not accepted by 'kane-cli run'.)
+
+Docs  https://www.testmuai.com/support/docs/kane-cli-introduction
+Bugs  https://github.com/LambdaTest/kane-cli/issues
+
+Usage: kane-cli run [options] [objective]
+
+Run a browser or mobile objective (inline natural-language string)
+
+Arguments:
+  objective                        Test objective (use {{var}} to reference
+                                   variables); omitted under --analyzer-only
+
+Options:
+  --headless                       Run Chrome in headless mode
+  --max-steps <n>                  Maximum agent steps (default: "50")
+  --timeout <seconds>              Kill run after N seconds
+  --url <url>                      Start URL for the run
+  --cdp-endpoint <url>             Connect to existing Chrome CDP endpoint
+  --ws-endpoint <url>              Connect via Playwright WebSocket (e.g.
+                                   LambdaTest wss:// URL)
+  --global-context <file>          Override global context markdown (default:
+                                   /root/.testmuai/kaneai/global-memory.md)
+  --local-context <file>           Override local context markdown (default:
+                                   .testmuai/context.md in cwd)
+  --variables <json>               Inline variables JSON, e.g. '{"user":
+                                   {"value": "alice"}}'
+  --variables-file <path>          Load variables from a JSON file
+  --dataset-id <id>                Test Manager dataset whose row supplies the
+                                   ${column} parameters
+  --dataset-version <id>           The dataset version the row belongs to (row
+                                   ids are re-minted on every dataset edit);
+                                   omitted reads the dataset's latest version
+  --dataset-row <_id>              The row to use, by its _id as Test Manager
+                                   shows it (required with a dataset; a missing
+                                   or unknown id lists the rows)
+  --session-context <json>         Session context JSON (prior runs)
+  --username <user>                Basic auth username (skip OAuth)
+  --access-key <key>               Basic auth access key (skip OAuth)
+  --env <name>                     Environment (prod or stage)
+  --mode <name>                    Run mode: 'action' (strict — hard-stop on
+                                   auth/blocked/error) or 'testing' (lenient —
+                                   fall through), or 'agent' (same as --agent).
+                                   Overrides config; default: testing.
+  --assertion-mode <mode>          Assertion mode: 'dom' (default — DOM-based
+                                   extraction & assertions, vision fallback) or
+                                   'visual' (vision model only). Overrides
+                                   config.
+  --final-validation <on|off>      Final validation: append the system cp_final
+                                   checkpoint verifying the objective as a
+                                   whole. Overrides config (default: off).
+  --agent                          Agent mode: plain NDJSON output, no
+                                   colors/UI
+  --task-skills                    Enable domain-specific task skills
+                                   (experimental)
+  --network-ws                     Capture WebSocket frames for
+                                   assertions/extraction (experimental)
+  --network-sse                    Capture Server-Sent Events messages
+                                   (Chromium-only) for assertions/extraction
+                                   (experimental)
+  --bug-detection <mode>           Detect product bugs while authoring:
+                                   off|stop|continue (stop halts the run on a
+                                   confirmed bug; continue records it and keeps
+                                   going). Overrides `config
+                                   set-bug-detection`.
+  --assertion-failure-mode <mode>  What a failed assertion does while
+                                   authoring: stop|continue (stop ends the run
+                                   at the failed checkpoint; continue marks it
+                                   failed and keeps going — a failed final
+                                   verification still ends the run). Authoring
+                                   only; replay always stops. Overrides `config
+                                   set-assertion-failure-mode`.
+  --allow-missing-url              Non-TTY only: proceed from the browser's
+                                   current page instead of failing when no
+                                   start URL resolves (a provided --url is
+TREE /root/.testmuai
+TREE /root/.testmuai/kaneai
+TREE /root/.testmuai/kaneai/skill-check.json
+TREE /root/.testmuai/kaneai/profiles
+TREE /root/.testmuai/kaneai/profiles/default
+TREE /root/.testmuai/kaneai/profiles/default/prod
+TREE /root/.testmuai/kaneai/config.json
+TREE /root/.testmuai/kaneai/tls
+TREE /root/.testmuai/kaneai/tls/ca-44de67e815102564.pem
+TREE /root/.testmuai/kaneai/assurance
+TREE /root/.testmuai/kaneai/assurance/telemetry-deadletter.ndjson
+TREE /root/.testmuai/kaneai/assurance/no-context
+TREE /root/.testmuai/kaneai/assurance/no-context/manifest.ndjson
+TREE /root/.testmuai/kaneai/version-check.json
+TREE /root/.testmuai/kaneai/tui-config.json
+CONTAINER_EXIT 0

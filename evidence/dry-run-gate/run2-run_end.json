@@ -1,0 +1,67 @@
+{
+  "type": "run_end",
+  "status": "passed",
+  "summary": "Entered a@b.test in the Email field as requested.\nClicked Create account.\nThe page confirmed the account creation with the message “Welcome, a@b.test”.",
+  "one_liner": "created an account on localhost:5174",
+  "final_state": {
+    "url": "http://localhost:5174/",
+    "welcome_message_visible": "true"
+  },
+  "reason": "Objective completed",
+  "duration": 29.4,
+  "bifurcated": false,
+  "total_runs": 1,
+  "context": {
+    "memory": {
+      "welcome_message_visible": {
+        "extracted_value": "true",
+        "operator": "equals",
+        "transforms": [],
+        "json_path": null,
+        "reasoning": "value: 'true' -> 'true'; equals 'true' -> PASS",
+        "analyzer_type": "textual_visual",
+        "step": 6,
+        "query": "whether the page message 'Welcome, a@b.test' is present in the status region",
+        "condition": "the page shows 'Welcome, a@b.test'",
+        "human_description": "Checking whether the welcome message is present",
+        "expected_value": "true",
+        "subject": "the page message 'Welcome, a@b.test'",
+        "must_be": "present",
+        "code_js": "el(5).innerText.includes('Welcome, a@b.test')",
+        "wrapped_js": "(els) => {\n  const __m = {5: 0};\n  const el = (i) => els[__m[i]];\n  const __v = (el(5).innerText.includes('Welcome, a@b.test'));\n  return (typeof __v === 'boolean' ? String(__v) : __v);\n}",
+        "locators": [
+          "internal:text=\"Welcome, a@b.test\"i"
+        ],
+        "needs_unit_conversion": false
+      }
+    },
+    "variables": {
+      "welcome_message_visible": {
+        "syntax": "{{welcome_message_visible}}",
+        "value": "true",
+        "type": "memory",
+        "secret": false
+      }
+    },
+    "pointer": "(passed) created an account on localhost:5174"
+  },
+  "credits_consumed": 5.3402899999999995,
+  "result_code": 100,
+  "reason_code": "success.complete",
+  "per_flow_metadata": [
+    {
+      "result_code": "100",
+      "reason_code": "success.complete",
+      "error_message": null,
+      "summary": "Entered a@b.test in the Email field as requested.\nClicked Create account.\nThe page confirmed the account creation with the message “Welcome, a@b.test”.",
+      "one_liner": "created an account on localhost:5174",
+      "credits_consumed": 5.3402899999999995
+    }
+  ],
+  "run_id": "run-0",
+  "coverage": {
+    "status": "skipped"
+  },
+  "v": 1,
+  "ts": "2026-12-13T19:40:53.944Z"
+}
